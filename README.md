@@ -6,8 +6,8 @@ Clique no link acima para baixar o arquivo .exe e instalar. **Não use Code > Do
 
 [Ver todas as versões](https://github.com/SrSmythBR/smyth-releases/releases)
 
-O launcher verifica novas versões a cada abertura e periodicamente. Quando encontrar uma, baixa em segundo plano e oferece a instalação, aguardando todas as contas livres no castelo.
+O launcher verifica novas versões a cada abertura e periodicamente. Quando encontrar uma, baixa em segundo plano e instala automaticamente, sem confirmação, quando todas as contas estiverem livres. O launcher reinicia após instalar.
 
-Instale a versão 1.0.14 ou posterior uma vez para receber as próximas atualizações pelo launcher. Não é necessária conta ou chave do GitHub para jogar ou atualizar. Configurações, aprendizado e registros locais são preservados.
+Instale a versão 1.0.15 ou posterior uma vez para receber as próximas atualizações pelo launcher. Não é necessária conta ou chave do GitHub para jogar ou atualizar. Configurações, aprendizado e registros locais são preservados.
 
 Este repositório distribui somente instaladores e arquivos de controle das atualizações. O projeto do launcher permanece privado.
