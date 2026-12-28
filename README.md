@@ -1,13 +1,13 @@
-# SMYTH
+# SMYTH para Windows
 
-Distribuição oficial dos instaladores do SMYTH para Windows.
+## [Baixar instalador SMYTH 1.0.15](https://github.com/SrSmythBR/smyth-releases/releases/download/v1.0.15/SMYTH-Setup-1.0.15.exe)
 
-## Baixar
+Clique no link acima para baixar o arquivo .exe e instalar. **Não use Code > Download ZIP nem Source code para instalar**: esses arquivos contêm somente este README.
 
-Acesse [a versão mais recente](https://github.com/SrSmythBR/smyth-releases/releases/latest) e baixe o arquivo SMYTH-Setup.
+[Ver todas as versões](https://github.com/SrSmythBR/smyth-releases/releases)
 
-Instale a versão 1.0.14 ou posterior uma vez para receber as próximas atualizações pelo launcher. O download das atualizações não precisa de conta nem chave do GitHub.
+O launcher verifica novas versões a cada abertura e periodicamente. Quando encontrar uma, baixa em segundo plano e oferece a instalação, aguardando todas as contas livres no castelo.
 
-O launcher aguarda todas as contas livres no castelo antes de aplicar uma atualização solicitada. Configurações, aprendizado e registros locais são preservados.
+Instale a versão 1.0.14 ou posterior uma vez para receber as próximas atualizações pelo launcher. Não é necessária conta ou chave do GitHub para jogar ou atualizar. Configurações, aprendizado e registros locais são preservados.
 
-Este repositório contém somente informações de distribuição. As publicações incluem o instalador e os arquivos de controle do atualizador; o projeto permanece privado. Os arquivos Source code gerados automaticamente pelo GitHub contêm apenas este README, não os fontes do launcher.
+Este repositório distribui somente instaladores e arquivos de controle das atualizações. O projeto do launcher permanece privado.
