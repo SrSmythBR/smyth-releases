@@ -1,6 +1,6 @@
 # SMYTH para Windows
 
-## [Baixar instalador SMYTH 1.0.16](https://github.com/SrSmythBR/smyth-releases/releases/download/v1.0.16/SMYTH-Setup-1.0.16.exe)
+## [Baixar instalador SMYTH 1.0.17](https://github.com/SrSmythBR/smyth-releases/releases/download/v1.0.17/SMYTH-Setup-1.0.17.exe)
 
 Clique no link acima para baixar o arquivo .exe e instalar. **Não use Code > Download ZIP nem Source code para instalar**: esses arquivos contêm somente este README.
 
