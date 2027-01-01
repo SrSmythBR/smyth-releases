@@ -1,13 +1,21 @@
-# Smyth Launcher para Windows
+# Smyth Launcher
 
-## [Baixar instalador Smyth Launcher 1.1.4](https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.4/SMYTH-Setup-1.1.4.exe)
+## Windows
 
-Clique no link acima para baixar o arquivo .exe e instalar. **Não use Code > Download ZIP nem Source code para instalar**: esses arquivos contêm somente este README.
+### [Baixar instalador Smyth Launcher 1.1.4](https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.4/SMYTH-Setup-1.1.4.exe)
 
-[Ver todas as versões](https://github.com/SrSmythBR/smyth-releases/releases)
+Abra o arquivo **.exe** para instalar no PC.
 
-O launcher verifica novas versões a cada abertura e periodicamente. Quando encontrar uma, baixa em segundo plano e instala automaticamente, sem confirmação, quando todas as contas estiverem livres. O launcher reinicia após instalar.
+## Android
 
-Instale a versão 1.0.15 ou posterior uma vez para receber as próximas atualizações pelo launcher. Não é necessária conta ou chave do GitHub para jogar ou atualizar. Configurações, aprendizado e registros locais são preservados.
+### [Baixar Smyth Launcher Android 1.1.4](https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.4/SMYTH-Android-1.1.4.apk)
 
-Este repositório distribui somente instaladores e arquivos de controle das atualizações. O projeto do launcher permanece privado.
+Abra o **.apk** no celular e confirme a instalação. Requer Android 8 ou superior.
+
+[Ver todas as versões e arquivos](https://github.com/SrSmythBR/smyth-releases/releases)
+
+**Não use Code > Download ZIP nem Source code para instalar**: esses arquivos contêm somente as informações de distribuição.
+
+O launcher para Windows verifica atualizações a cada abertura e periodicamente, baixa em segundo plano e instala quando as contas estiverem livres. No Android, a instalação de um APK exige confirmação do jogador. Configurações, aprendizado e registros locais são preservados ao atualizar a mesma instalação.
+
+Este repositório distribui somente instaladores e metadados de atualização. O código do launcher permanece privado.
