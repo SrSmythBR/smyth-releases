@@ -9,6 +9,11 @@ on:
         description: Versão já publicada para anunciar
         required: true
         type: string
+      platform:
+        description: Plataforma disponibilizada
+        type: choice
+        options: [pc, android]
+        default: pc
 
 permissions:
   contents: read
@@ -29,6 +34,7 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RELEASE_JSON: ${{ toJSON(github.event.release) }}
           RELEASE_TAG: ${{ inputs.release_tag }}
+          ANNOUNCE_PLATFORM: ${{ inputs.platform }}
         run: |
           node <<'NODE'
           (async () => {
@@ -47,13 +53,14 @@ jobs:
               if (release.draft || release.prerelease) { console.log('Versão de teste não anunciada.'); return; }
               const expected = 'https://github.com/' + process.env.REPOSITORY + '/releases/tag/';
               if (!release.html_url?.startsWith(expected) || !release.tag_name) throw Error();
-              const notes = (release.body || 'Consulte as novidades na página desta versão.').trim();
+              const android = process.env.ANNOUNCE_PLATFORM === 'android';
+              const notes = (android ? '📱 O aplicativo **Android** desta versão já está disponível no canal <#1588257115108016219>. As automações acompanham a versão do PC.\n\n' : '') + (release.body || 'Consulte as novidades na página desta versão.').trim();
               const description = notes.length <= 3800 ? notes : notes.slice(0, 3750) + '\n\nLeia as notas completas no link desta versão.';
               const response = await fetch(url, {
                 method: 'POST', headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({
                   username: 'Smyth Launcher',
-                  content: '🟢 **Nova atualização do Smyth Launcher**',
+                  content: android ? '📱 **Smyth Launcher Android atualizado**' : '🟢 **Nova atualização do Smyth Launcher para PC**',
                   allowed_mentions: {parse: []},
                   embeds: [{title: (release.name || release.tag_name).slice(0, 256), url: release.html_url,
                     description, color: 5035683,
