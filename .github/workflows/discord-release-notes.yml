@@ -1,0 +1,70 @@
+name: Notas de atualização no Discord
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Versão já publicada para anunciar
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discord-release-notes
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Publicar notas da versão
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.SMYTH_DISCORD_UPDATES_WEBHOOK }}
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          RELEASE_JSON: ${{ toJSON(github.event.release) }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          node <<'NODE'
+          (async () => {
+            try {
+              const url = new URL(process.env.DISCORD_WEBHOOK_URL);
+              if (url.origin !== 'https://discord.com' || !/^\/api\/webhooks\/\d+\/[A-Za-z0-9_-]+$/.test(url.pathname) || url.search || url.hash) throw Error();
+              let release = JSON.parse(process.env.RELEASE_JSON || 'null');
+              if (!release) {
+                const response = await fetch('https://api.github.com/repos/' + process.env.REPOSITORY + '/releases/tags/' + encodeURIComponent(process.env.RELEASE_TAG), {
+                  headers: {Authorization: 'Bearer ' + process.env.GH_TOKEN, Accept: 'application/vnd.github+json'},
+                  signal: AbortSignal.timeout(15000)
+                });
+                if (!response.ok) throw Error();
+                release = await response.json();
+              }
+              if (release.draft || release.prerelease) { console.log('Versão de teste não anunciada.'); return; }
+              const expected = 'https://github.com/' + process.env.REPOSITORY + '/releases/tag/';
+              if (!release.html_url?.startsWith(expected) || !release.tag_name) throw Error();
+              const notes = (release.body || 'Consulte as novidades na página desta versão.').trim();
+              const description = notes.length <= 3800 ? notes : notes.slice(0, 3750) + '\n\nLeia as notas completas no link desta versão.';
+              const response = await fetch(url, {
+                method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                  username: 'Smyth Launcher',
+                  content: '🟢 **Nova atualização do Smyth Launcher**',
+                  allowed_mentions: {parse: []},
+                  embeds: [{title: (release.name || release.tag_name).slice(0, 256), url: release.html_url,
+                    description, color: 5035683,
+                    footer: {text: 'Instalador e arquivos no canal 📥baixar-launcher'}}]
+                }), signal: AbortSignal.timeout(20000)
+              });
+              if (!response.ok) throw Error();
+              console.log('Notas de atualização entregues ao Discord.');
+            } catch {
+              console.error('Não foi possível confirmar o aviso no Discord. Confira o canal antes de repetir.');
+              process.exitCode = 1;
+            }
+          })();
+          NODE
