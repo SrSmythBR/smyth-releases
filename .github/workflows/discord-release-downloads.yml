@@ -9,6 +9,11 @@ on:
         description: Versão publicada para anunciar no canal de download
         required: true
         type: string
+      update_pin_only:
+        description: Atualizar somente o destaque, sem publicar outro aviso
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -29,10 +34,12 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           RELEASE_JSON: ${{ toJSON(github.event.release) }}
           RELEASE_TAG: ${{ inputs.release_tag }}
+          UPDATE_PIN_ONLY: ${{ inputs.update_pin_only }}
+          PINNED_DOWNLOAD_MESSAGE_ID: '1588390946070995087'
         run: |
           node <<'NODE'
           async function loadRelease(tag) {
-            const response = await fetch('https://api.github.com/repos/' + process.env.REPOSITORY + '/releases/tags/' + encodeURIComponent(tag), {
+            const response = await fetch('https://api.github.com/repos/' + process.env.REPOSITORY + '/releases/' + (tag ? 'tags/' + encodeURIComponent(tag) : 'latest'), {
               headers: {Authorization: 'Bearer ' + process.env.GH_TOKEN, Accept: 'application/vnd.github+json'},
               signal: AbortSignal.timeout(15000)
             });
@@ -55,6 +62,15 @@ jobs:
               embeds: [{title: (release.name || release.tag_name).slice(0, 256), url: release.html_url, color: 5035683,
                 description: 'Feche o launcher e execute o instalador **.exe** para instalar.\nConfira as novidades em <#1588257014977536050>.', fields}]};
           }
+          async function updatePinnedDownload(url, payload, messageId) {
+            if (!/^\d{16,22}$/.test(messageId)) throw Error();
+            const target = new URL(url);
+            target.pathname += '/messages/' + messageId;
+            const {username, ...body} = payload;
+            body.content = '📌 **BAIXE A VERSÃO MAIS RECENTE DO SMYTH LAUNCHER**';
+            const response = await fetch(target, {method: 'PATCH', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body), signal: AbortSignal.timeout(20000)});
+            if (!response.ok) throw Error();
+          }
           (async () => {
             try {
               const url = new URL(process.env.DISCORD_WEBHOOK_URL);
@@ -71,9 +87,18 @@ jobs:
                 if (attempt < 9) await new Promise(resolve => setTimeout(resolve, 15000));
               }
               if (!payload) throw Error();
-              const response = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
-              if (!response.ok) throw Error();
-              console.log('Links do Release e do instalador entregues ao canal de download.');
+              // Always highlight the latest stable release, including when an older release is announced manually.
+              const latest = await loadRelease();
+              if (latest.draft || latest.prerelease) throw Error();
+              const highlighted = downloadPayload(latest, process.env.REPOSITORY);
+              if (!highlighted) throw Error();
+              await updatePinnedDownload(url, highlighted, process.env.PINNED_DOWNLOAD_MESSAGE_ID);
+              console.log('Destaque do instalador mais recente atualizado.');
+              if (process.env.UPDATE_PIN_ONLY !== 'true') {
+                const response = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
+                if (!response.ok) throw Error();
+                console.log('Links do Release e do instalador entregues ao canal de download.');
+              }
             } catch {
               console.error('Não foi possível confirmar o aviso de download. Confira o instalador e o canal antes de repetir.');
               process.exitCode = 1;
