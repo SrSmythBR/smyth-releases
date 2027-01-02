@@ -2,15 +2,15 @@
 
 ## Windows
 
-### [Baixar instalador Smyth Launcher 1.1.8](https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.8/SMYTH-Setup-1.1.8.exe)
+### [Baixar instalador Smyth Launcher 1.1.9](https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.9/SMYTH-Setup-1.1.9.exe)
 
 Abra o arquivo **.exe** para instalar no PC.
 
 ## Android
 
-### [Baixar Smyth Launcher Android 1.1.8](https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.8/SMYTH-Android-1.1.8.apk)
+[Consultar os APKs Android disponíveis](https://github.com/SrSmythBR/smyth-releases/releases)
 
-Abra o **.apk** no celular e confirme a instalação. Requer Android 8 ou superior.
+O APK da nova versão é compilado e publicado automaticamente após a publicação do PC.
 
 [Ver todas as versões e arquivos](https://github.com/SrSmythBR/smyth-releases/releases)
 
