@@ -1,12 +1,12 @@
 {
   "kind": "smyth-android-update",
-  "version": "1.1.7",
-  "versionCode": 1010007,
+  "version": "1.1.8",
+  "versionCode": 1010008,
   "minSdk": 26,
-  "apk": "SMYTH-Android-1.1.7.apk",
-  "sha256": "ceab0f1a07b6056ddeeceeaaf6296a076cf6d8cb7f7773b0a40df9f48dec2266",
-  "bytes": 60140361,
+  "apk": "SMYTH-Android-1.1.8.apk",
+  "sha256": "16f6a47d5e278f9d8ded0a5eb787f0c39f5183378aeaed4f48ee86fc062a679d",
+  "bytes": 60150509,
   "certificateSha256": "cedda950a21c749740d439cacc5843c780e4099c54b139d1ec5218596af668c5",
-  "releaseUrl": "https://github.com/SrSmythBR/smyth-releases/releases/tag/v1.1.7",
-  "url": "https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.7/SMYTH-Android-1.1.7.apk"
+  "releaseUrl": "https://github.com/SrSmythBR/smyth-releases/releases/tag/v1.1.8",
+  "url": "https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.8/SMYTH-Android-1.1.8.apk"
 }
