@@ -1,12 +1,12 @@
 {
   "kind": "smyth-android-update",
-  "version": "1.1.5",
-  "versionCode": 1010005,
+  "version": "1.1.6",
+  "versionCode": 1010006,
   "minSdk": 26,
-  "apk": "SMYTH-Android-1.1.5.apk",
-  "sha256": "f9dc350afd48b0104b61397e85d72da9c7cc46e1726c159fc3fb878213622afc",
-  "bytes": 60136613,
+  "apk": "SMYTH-Android-1.1.6.apk",
+  "sha256": "8d543bf0ce191f54f8784e5fa52cedc79afb7eb446d6a1aa37f0ab50facbadb7",
+  "bytes": 60138381,
   "certificateSha256": "cedda950a21c749740d439cacc5843c780e4099c54b139d1ec5218596af668c5",
-  "releaseUrl": "https://github.com/SrSmythBR/smyth-releases/releases/tag/v1.1.5",
-  "url": "https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.5/SMYTH-Android-1.1.5.apk"
+  "releaseUrl": "https://github.com/SrSmythBR/smyth-releases/releases/tag/v1.1.6",
+  "url": "https://github.com/SrSmythBR/smyth-releases/releases/download/v1.1.6/SMYTH-Android-1.1.6.apk"
 }
